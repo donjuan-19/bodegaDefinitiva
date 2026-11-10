@@ -69,11 +69,11 @@
                 android:textColor="#7A8699"
                 android:textSize="12sp" />
 
-            <!-- USUARIO -->
+            <!-- USUARIO / CORREO -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Nombre de usuario"
+                android:text="Correo electrónico"
                 android:textColor="#344054"
                 android:textSize="13sp"
                 android:textStyle="bold"
@@ -85,7 +85,7 @@
                 android:layout_height="50dp"
                 android:background="#F1F4F8"
                 android:hint="@string/hint_username"
-                android:inputType="text"
+                android:inputType="textEmailAddress"
                 android:singleLine="true"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"

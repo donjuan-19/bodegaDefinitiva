@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "384443206040",
+    "project_id": "bodega-39224",
+    "storage_bucket": "bodega-39224.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:384443206040:android:de8edac12a85f0d27dc3ed",
+        "android_client_info": {
+          "package_name": "com.example.sistemadebodega"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJuEwXhg8jWEpKKxwIUQ_d1dBTE9ESF5c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
