@@ -29,6 +29,14 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import androidx.annotation.NonNull;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+import java.util.HashMap;
+import java.util.Map;
+
 public class ProductosActivity extends AppCompatActivity {
 
     private EditText etBuscarProducto;
@@ -56,6 +64,8 @@ public class ProductosActivity extends AppCompatActivity {
                     new ScanContract(),
                     this::procesarCodigoEscaneado
             );
+    private Button btnSubirFirebase, btnCargarFirebase;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,6 +76,11 @@ public class ProductosActivity extends AppCompatActivity {
         tvCantidadProductos = findViewById(R.id.tvCantidadProductos);
         rvProductos = findViewById(R.id.rvProductos);
         spFiltroEstado = findViewById(R.id.spFiltroEstado);
+        btnSubirFirebase = findViewById(R.id.btnSubirFirebase);
+        btnCargarFirebase = findViewById(R.id.btnCargarFirebase);
+        MqttHelper.getInstance().conectar();
+        btnSubirFirebase.setOnClickListener(v -> subirProductosAFirebase());
+        btnCargarFirebase.setOnClickListener(v -> cargarProductosDeFirebase());
 
         Button btnRegistrarProducto =
                 findViewById(R.id.btnRegistrarProducto);
@@ -109,6 +124,7 @@ public class ProductosActivity extends AppCompatActivity {
                     }
                 }
         );
+
 
         rvProductos.setLayoutManager(
                 new LinearLayoutManager(this)
@@ -207,6 +223,7 @@ public class ProductosActivity extends AppCompatActivity {
 
         escanerLauncher.launch(opciones);
     }
+
 
     // RF-20: PROCESAR CÓDIGO LEÍDO
     private void procesarCodigoEscaneado(ScanIntentResult resultado) {
@@ -433,6 +450,136 @@ public class ProductosActivity extends AppCompatActivity {
                 });
             }
         });
+    }
+    private void subirProductosAFirebase() {
+
+        executor.execute(() -> {
+            try {
+
+                List<Producto> todos =
+                        db.productoDao().obtenerTodosLosProductos();
+
+                if (todos.isEmpty()) {
+                    runOnUiThread(() -> Toast.makeText(
+                            this,
+                            "No hay productos para subir",
+                            Toast.LENGTH_SHORT
+                    ).show());
+                    return;
+                }
+
+                Map<String, Object> lote = new HashMap<>();
+
+                for (Producto p : todos) {
+
+                    Map<String, Object> datos = new HashMap<>();
+                    datos.put("id_producto", p.id_producto);
+                    datos.put("nombre", p.nombre);
+                    datos.put("codigo_sku", p.codigo_sku);
+                    datos.put("activo", p.activo);
+                    // AQUÍ agrega los demás campos de tu clase Producto
+                    // ej: datos.put("precio", p.precio);
+
+                    // La clave es el id: si subes de nuevo, actualiza y no duplica
+                    lote.put(String.valueOf(p.id_producto), datos);
+                }
+
+                final int total = lote.size();
+
+                FirebaseDatabase.getInstance()
+                        .getReference("productos")
+                        .updateChildren(lote)
+                        .addOnCompleteListener(task -> {
+
+                            if (isFinishing() || isDestroyed()) {
+                                return;
+                            }
+
+                            if (task.isSuccessful()) {
+                                Toast.makeText(
+                                        this,
+                                        total + " productos subidos a Firebase",
+                                        Toast.LENGTH_SHORT
+                                ).show();
+
+                                MqttHelper.getInstance().publicar(
+                                        total + " productos subidos a Firebase");
+                            } else {
+                                Toast.makeText(
+                                        this,
+                                        "Error al subir productos",
+                                        Toast.LENGTH_LONG
+                                ).show();
+
+                                MqttHelper.getInstance().publicar(
+                                        "Error al subir productos a Firebase");
+                            }
+                        });
+
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(
+                        this,
+                        "Error al leer productos locales",
+                        Toast.LENGTH_SHORT
+                ).show());
+            }
+        });
+    }
+    private void cargarProductosDeFirebase() {
+
+        FirebaseDatabase.getInstance()
+                .getReference("productos")
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                        if (isFinishing() || isDestroyed()) {
+                            return;
+                        }
+
+                        List<String> items = new ArrayList<>();
+
+                        for (DataSnapshot ds : snapshot.getChildren()) {
+
+                            Object nombre = ds.child("nombre").getValue();
+                            Object sku = ds.child("codigo_sku").getValue();
+                            boolean activo = Long.valueOf(1L)
+                                    .equals(ds.child("activo").getValue());
+
+                            items.add(nombre
+                                    + "\nSKU: " + sku
+                                    + " | " + (activo ? "Activo" : "Deshabilitado"));
+                        }
+
+                        if (items.isEmpty()) {
+                            Toast.makeText(
+                                    ProductosActivity.this,
+                                    "No hay productos en Firebase",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+                            return;
+                        }
+
+                        new AlertDialog.Builder(ProductosActivity.this)
+                                .setTitle("Productos en Firebase (" + items.size() + ")")
+                                .setItems(items.toArray(new String[0]), null)
+                                .setPositiveButton("Cerrar", null)
+                                .show();
+
+                        MqttHelper.getInstance().publicar(
+                                "Se cargaron " + items.size() + " productos desde Firebase");
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Toast.makeText(
+                                ProductosActivity.this,
+                                "Error: " + error.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
     }
 
     @Override

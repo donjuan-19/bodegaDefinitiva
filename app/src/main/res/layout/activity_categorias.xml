@@ -1,23 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#F3F5F7">
+    android:background="#F3F5F7"
+    android:orientation="vertical">
 
     <!-- ENCABEZADO PRINCIPAL -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
         android:background="#FFFFFF"
+        android:elevation="1dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:paddingStart="20dp"
-        android:paddingEnd="20dp"
         android:paddingTop="18dp"
-        android:paddingBottom="18dp"
-        android:elevation="1dp">
+        android:paddingEnd="20dp"
+        android:paddingBottom="18dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -74,10 +73,10 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
             android:background="#FFFFFF"
-            android:padding="18dp"
-            android:elevation="2dp">
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="18dp">
 
             <!-- TÍTULO FORMULARIO -->
             <TextView
@@ -101,50 +100,50 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="7dp"
                 android:text="Nombre de categoría"
                 android:textColor="#344054"
                 android:textSize="13sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="7dp" />
+                android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/etNombreCategoriaReg"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
+                android:layout_marginBottom="18dp"
                 android:background="#F1F4F8"
                 android:hint="@string/hint_nombre_categoria"
                 android:inputType="textCapSentences"
-                android:singleLine="true"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
+                android:singleLine="true"
                 android:textColor="#1E293B"
                 android:textColorHint="#98A2B3"
-                android:textSize="14sp"
-                android:layout_marginBottom="18dp" />
+                android:textSize="14sp" />
 
             <!-- DESCRIPCIÓN -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="7dp"
                 android:text="Descripción"
                 android:textColor="#344054"
                 android:textSize="13sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="7dp" />
+                android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/etDescCategoriaReg"
                 android:layout_width="match_parent"
                 android:layout_height="76dp"
+                android:layout_marginBottom="20dp"
                 android:background="#F1F4F8"
+                android:gravity="top|start"
                 android:hint="@string/hint_desc_categoria"
                 android:inputType="textCapSentences|textMultiLine"
-                android:gravity="top|start"
                 android:padding="14dp"
                 android:textColor="#1E293B"
                 android:textColorHint="#98A2B3"
-                android:textSize="14sp"
-                android:layout_marginBottom="20dp" />
+                android:textSize="14sp" />
 
             <!-- BOTÓN -->
             <Button
@@ -152,12 +151,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:backgroundTint="#243B53"
+                android:elevation="0dp"
                 android:text="@string/btn_registrar_categoria"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
-                android:textStyle="bold"
-                android:elevation="0dp" />
+                android:textStyle="bold" />
 
         </LinearLayout>
 
@@ -165,10 +164,10 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
             android:layout_marginTop="24dp"
-            android:layout_marginBottom="12dp">
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:layout_width="0dp"
@@ -182,11 +181,11 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:letterSpacing="0.08"
                 android:text="ACTIVAS"
                 android:textColor="#475569"
                 android:textSize="11sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.08" />
+                android:textStyle="bold" />
 
         </LinearLayout>
 
@@ -194,8 +193,8 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#D8DEE6"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="12dp"
+            android:background="#D8DEE6" />
 
         <!-- LISTADO -->
         <androidx.recyclerview.widget.RecyclerView

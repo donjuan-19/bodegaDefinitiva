@@ -369,6 +369,12 @@
                 android:textColor="#98A2B3"
                 android:textSize="11sp" />
 
+            <Button
+                android:id="@+id/btnMqtt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mqtt" />
+
         </LinearLayout>
 
     </ScrollView>

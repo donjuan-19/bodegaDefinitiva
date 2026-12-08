@@ -106,6 +106,17 @@
             android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold" />
+        <Button
+            android:id="@+id/btnSubirFirebase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Subir productos a Firebase" />
+
+        <Button
+            android:id="@+id/btnCargarFirebase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ver productos de Firebase" />
 
         <!-- FILTRO DE ESTADO -->
         <TextView

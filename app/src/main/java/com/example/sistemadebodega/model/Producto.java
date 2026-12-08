@@ -19,6 +19,7 @@ import androidx.room.PrimaryKey;
                 onDelete = ForeignKey.RESTRICT
         )
 )
+
 public class Producto {
 
     @PrimaryKey(autoGenerate = true)
@@ -52,5 +53,6 @@ public class Producto {
         this.activo = 1;
         this.stock_actual = 0;
         this.stock_minimo = 5;
+
     }
 }

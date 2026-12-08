@@ -53,6 +53,10 @@ public class DashboardActivity extends AppCompatActivity {
         Button btnCerrarSesion =
                 findViewById(R.id.btnCerrarSesion);
 
+        Button btnMqtt = findViewById(R.id.btnMqtt);
+        btnMqtt.setOnClickListener(v ->
+                startActivity(new Intent(this, MqttActivity.class)));
+
         // MENSAJE DE BIENVENIDA
         String nombre = sessionManager.obtenerNombreCompleto();
         tvBienvenida.setText("Bienvenido, " + nombre);
